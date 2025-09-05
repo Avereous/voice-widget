@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    .voice-widget {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 9999;
+    }
+
+    .voice-main {
+      background: #8000ff; /* 💜 Purple */
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    .voice-main:hover {
+      background: #5a00b3;
+      transform: scale(1.1);
+    }
+
+    /* Hide article text */
+    #article { display:none; }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Article -->
+  <div id="article">
+    K-12 Curriculum Faces Implementation Challenges, Supervisor Says
+
+    To highlight the key differences between the K-12 and the previous curriculum, District Supervisor of Prosperidad Glady U. Diasnes discussed its strengths and challenges in a recent press conference held at Agusan del Sur National Science High School (ASNSHS).
+
+    “In the old curriculum core subjects were taught separately, memorization was evident, and students had limited opportunities for critical thinking,” she said.
+
+    She contrasted this with the present K-12 curriculum, which spans 13 years, includes mandatory kindergarten, and uses a learner-centered approach with spiral progression in core subjects. Diasnes noted that Senior High offers specialized tracks such as STEM, HUMSS, ABM, and TVL to prepare students for both college and employment.
+
+    “I just think personally K-12 needs to be improved. There are points in the curriculum that need improvement to really make it effective for the present generation,” she said.
+
+    The supervisor also pointed out challenges in implementation, explaining that teachers often receive materials late and must prepare while classes are already ongoing, making it difficult for the curriculum to function as intended.
+
+    “There are reviews that need to be done so that it enhances the materials that are introduced at the present time,” she said.
+
+    Diasnes highlighted learning gaps in both elementary and high school. She explained that the curriculum has not fully instilled foundational skills like grammar, and that 45% of elementary students are slow readers, with many high school students still non-readers.
+
+    “There needs to be an equal effort for numeracy and reading. Education should be up to standard. Only then can the curriculum fulfill its promise of preparing students not just for higher education, but for life.” she concluded.
+  </div>
+
+  <!-- Floating Button -->
+  <div class="voice-widget">
+    <button id="voiceBtn" class="voice-main">🔊</button>
+  </div>
+
+  <!-- ResponsiveVoice -->
+  <script src="https://code.responsivevoice.org/responsivevoice.js?key=KNBt2633"></script>
+
+  <script>
+    let isPlaying = false;
+    const btn = document.getElementById("voiceBtn");
+
+    btn.addEventListener("mouseenter", function() {
+      if (!isPlaying) {
+        responsiveVoice.speak(
+          document.getElementById("article").innerText,
+          "UK English Female"
+        );
+        isPlaying = true;
+      } else {
+        responsiveVoice.cancel();
+        isPlaying = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
